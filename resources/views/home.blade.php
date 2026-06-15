@@ -27,7 +27,23 @@
     <div class="container">
         <h1>Welcome to TechEdu</h1>
         <p>Esta é a estrutura inicial da nossa plataforma integrada de tecnologia e educação desenvolvida em Laravel.</p>
-        <a href="{{ route('sobre') }}" class="btn">Conhecer Mais</a>
+        
+        <hr style="border: 0; height: 1px; background: #eee; margin: 30px 0;">
+
+        <h2>Nossos Cursos Disponíveis</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-top: 20px;">
+            @foreach($cursos as $curso)
+                <div style="background: #fdfdfd; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                    <h3 style="color: #2c3e50; margin-top: 0;">{{ $curso->titulo }}</h3>
+                    <p style="font-size: 0.95em; color: #666;">{{ $curso->descricao }}</p>
+                    <span style="background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; font-weight: bold;">
+                         {{ $curso->carga_horaria }} horas
+                    </span>
+                </div>
+            @endforeach
+        </div>
+
+        <a href="{{ route('sobre') }}" class="btn" style="margin-top: 30px;">Conhecer Mais</a>
     </div>
 
 </body>
